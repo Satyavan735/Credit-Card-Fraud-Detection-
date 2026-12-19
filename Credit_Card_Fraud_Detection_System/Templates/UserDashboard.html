@@ -1,0 +1,302 @@
+{% extends "inner-page.html" %}
+{% load static %}
+{% block pageTitle %}Dashboard{% endblock pageTitle %}
+{% block HomeActive %}active{% endblock HomeActive%}
+{% block slider %}
+
+<div id="home" class="home-slider owl-carousel js-fullheight ">
+  <div class="slider-item js-fullheight" style="background-image:url({% static "assets/img/slider-1.jpg" %});">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row no-gutters slider-text js-fullheight align-items-center justify-content-center">
+        <div class="col-md-12 ftco-animate">
+          <div class="container text d-flex flex-row text-left text-md-left hero">
+            <div class="col-md-8 mt-3">      
+              <h1>Credit Card<br>
+              Fraud Detection System</h1>
+            <h2>A complete solution for credit card fraud detection</h2>
+            <a href="#services" class="btn-get-started scrollto">Get Started</a></div>
+           
+            <div style="width: 500px;height: 400px;"></div>
+           
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-item js-fullheight" style="background-image:url({% static "assets/img/slider-2.jpg" %});">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row no-gutters slider-text js-fullheight align-items-center justify-content-center">
+        <div class="col-md-12 ftco-animate">
+          <div class="container text d-flex flex-row text-left text-md-left hero">
+            <div class="col-md-8 mt-3">      
+              <h1>Stay ahead  <br>
+                of Fraudulent Activities</h1>
+            <h2>Real-Time Monitoring and Analysis for Swift Intervention</h2>
+            <a href="#services" class="btn-get-started scrollto">Get Started</a></div>
+           
+              <img src="{% static "assets/img/CCD1.png" %}" height="400" width="500" alt="">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slider-item js-fullheight" style="background-image:url({% static "assets/img/slider-3.jpg" %});">
+    <div class="overlay"></div>
+    <div class="container">
+      <div class="row no-gutters slider-text js-fullheight align-items-center justify-content-center">
+        <div class="col-md-12 ftco-animate">
+          <div class="container text d-flex flex-row text-left text-md-left hero ">
+            <div class="col-md-8 mt-3">      
+              <h1>Enhanced Security Measures<br>
+                Latest Technologies and <br> Infrastructure Usage </h1>
+            <h2>Utilizing Machine Learning Algorithms for Precise Fraud Detection</h2>
+            <a href="#services" class="btn-get-started scrollto">Get Started</a></div>
+           
+              <img src="{% static "assets/img/CCD2.png" %}" height="400" width="500" alt="">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock slider %}
+ 
+{% block MainContent  %}
+
+    <!-- ======= Services Section ======= -->
+    <section id="services" class="services section-bg">
+      <div class="container">
+
+        <div class="section-title" data-aos="fade-up">
+          <h2>Services</h2>
+          <p>The Credit Card Fraud Detection System is designed in such a way that it fulfills the 
+            end user expectations such as user-friendly, efficient, and accurate data processing 
+            and the ability to detect fraudulent transactions from the provided dataset. <br>We provide following service's </p>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0" data-aos="fade-up">
+            <div class="icon-box icon-box-pink">
+              <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="4em" height="4em" viewBox="0 0 24 24" ><path fill="currentColor" fill-rule="evenodd" d="M14.25 2.5a.25.25 0 0 0-.25-.25H7A2.75 2.75 0 0 0 4.25 5v14A2.75 2.75 0 0 0 7 21.75h10A2.75 2.75 0 0 0 19.75 19V9.147a.25.25 0 0 0-.25-.25H15a.75.75 0 0 1-.75-.75zm-.219 10.836a.75.75 0 0 0 .938-1.172l-2.494-1.995a.747.747 0 0 0-.473-.169h-.008a.747.747 0 0 0-.465.166l-2.497 1.998a.75.75 0 0 0 .937 1.172l1.281-1.026v3.44a.75.75 0 1 0 1.5 0v-3.44z" clip-rule="evenodd"/><path fill="currentColor" d="M15.75 2.824c0-.184.193-.301.336-.186c.121.098.23.212.323.342l3.013 4.197c.068.096-.006.22-.124.22H16a.25.25 0 0 1-.25-.25z" /></svg></div>
+              <h4 class="title"><a href="">Upload Files</a></h4>
+              <p class="description">Upload dataset which contain transaction records
+                 for analysis and predictions</p>
+              <a href="#services" class="btn-read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="2em" height="2em" viewBox="0 0 64 64"
+                style="fill:#FFFFFF;">
+                <path d="M32,6C17.641,6,6,17.641,6,32c0,14.359,11.641,26,26,26s26-11.641,26-26C58,17.641,46.359,6,32,6z M32.021,16 C33.555,16,35,17.346,35,18.981C35,20.727,33.555,22,32.021,22C30.225,22,29,20.727,29,18.981C29,17.346,30.225,16,32.021,16z M39,47h-5h-4h-5v-3l5-1V30h-4v-3l8-1v17l5,1V47z"></path>
+                </svg></a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0" data-aos="fade-up"
+            data-aos-delay="100">
+            <div class="icon-box icon-box-cyan">
+              <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="4em" height="4em" viewBox="0 0 24 24"><path fill="currentColor" d="M13 9h5.5L13 3.5zM6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4c0-1.11.89-2 2-2m1 18h2v-6H7zm4 0h2v-8h-2zm4 0h2v-4h-2z"/></svg></div>
+              <h4 class="title"><a href="">Files Report</a></h4>
+              <p class="description">System generate analysis and prediction reports of fraud 
+                transactions</p>
+                <a href="#services" class="btn-read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="2em" height="2em" viewBox="0 0 64 64"
+                  style="fill:#FFFFFF;">
+                  <path d="M32,6C17.641,6,6,17.641,6,32c0,14.359,11.641,26,26,26s26-11.641,26-26C58,17.641,46.359,6,32,6z M32.021,16 C33.555,16,35,17.346,35,18.981C35,20.727,33.555,22,32.021,22C30.225,22,29,20.727,29,18.981C29,17.346,30.225,16,32.021,16z M39,47h-5h-4h-5v-3l5-1V30h-4v-3l8-1v17l5,1V47z"></path>
+                  </svg></a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0" data-aos="fade-up"
+            data-aos-delay="200">
+            <div class="icon-box icon-box-green">
+              <div class="icon"><svg xmlns="http://www.w3.org/2000/svg"  width="4em" height="4em" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 406.52"><path d="M512 0v339.71H336.77v34.2h51.21v32.61H122.93v-32.61h54.85v-34.2H0V0h512zM60.73 251.43h342.85v15.07H60.73v-15.07zm0-40.23H279.5v15.07H60.73V211.2zm334.59-84.15 58.05.2c-.05 15.9-6.28 31.12-17.31 42.28a59.295 59.295 0 0 1-8.49 7.1l-32.25-49.58zm-5.95-11.83-3.1-63.73c-.06-1.26.89-2.33 2.11-2.39.36-.02.78-.04 1.25-.05.39-.02.81-.02 1.25-.03 17.05-.19 32.69 6.45 44.38 17.5 11.69 11.05 19.42 26.52 20.64 43.99.08 1.26-.84 2.35-2.07 2.44l-62.08 4.56c-1.22.08-2.29-.86-2.37-2.12-.01-.06-.01-.11-.01-.17zm1.45-61.64 2.88 59.2 57.56-4.22c-1.62-15.33-8.64-28.88-19.01-38.68-10.89-10.3-25.46-16.48-41.33-16.3h-.1zm-8.4 70.74 31.12 55.36c-9.46 5.61-20.2 8.57-31.12 8.57-34.38 0-62.25-28.63-62.25-63.93 0-31.73 22.65-58.65 53.21-63.26l9.04 63.26zM204.76 55.94l-4.96-6.31c-.78-1.09-1.02-2.12-.7-3.07.84-2.56 3.86-2.31 5.95-2.17 5.94.43 19.95.56 23.01.68 2.24.16 3.55 1.84 3.17 4.05-.62 3.09-3.47 17.97-4.49 23.62-.36 1.96-.95 4.51-3.42 4.7-1 .08-1.94-.4-2.82-1.41l-4.95-6.32-2.3-2.92-30.93 20.03c-.39 7.79-6.83 13.99-14.72 13.99-8.14 0-14.74-6.6-14.74-14.74 0-.33.01-.66.03-.98l-17.1-12.35a14.583 14.583 0 0 1-8.41 2.64c-4.26 0-8.09-1.81-10.78-4.7L87.93 86.05c.06.5.08 1.01.08 1.53 0 8.14-6.6 14.74-14.73 14.74-8.14 0-14.74-6.6-14.74-14.74s6.6-14.74 14.74-14.74c2.95 0 5.69.87 8 2.36l31.55-16.91c1.12-7.02 7.21-12.39 14.55-12.39 8.14 0 14.74 6.6 14.74 14.74 0 .32-.01.65-.03.98l17.1 12.35a14.68 14.68 0 0 1 8.41-2.64c3.7 0 7.08 1.37 9.67 3.62l28.11-18.21-.62-.8zm6.78 38.03h20.32c1.17 0 2.13.96 2.13 2.13v78.95c0 1.17-.96 2.13-2.13 2.13h-20.32c-1.16 0-2.13-.96-2.13-2.13V96.1c0-1.17.96-2.13 2.13-2.13zm-49.47 27.06h20.32c1.17 0 2.13.96 2.13 2.13v51.89c0 1.17-.96 2.13-2.13 2.13h-20.32c-1.17 0-2.13-.96-2.13-2.13v-51.89c0-1.17.96-2.13 2.13-2.13zm-49.48-27.06h20.33c1.17 0 2.12.96 2.12 2.13v78.95c0 1.17-.96 2.13-2.12 2.13h-20.33c-1.16 0-2.12-.96-2.12-2.13V96.1c0-1.17.95-2.13 2.12-2.13zm-49.48 31.42h20.33c1.17 0 2.12.97 2.12 2.13v47.53c0 1.17-.96 2.13-2.12 2.13H63.11c-1.16 0-2.12-.96-2.12-2.13v-47.53c0-1.17.95-2.13 2.12-2.13zM15.28 296.18h481.37V15.28H15.28v280.9z" /></svg></div>
+              <h4 class="title"><a href="">Data Analysis</a></h4>
+              <p class="description"> Involves leveraging advanced techniques to uncover patterns 
+                and behavioral of transaction data</p>
+                <a href="#services" class="btn-read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="2em" height="2em" viewBox="0 0 64 64"
+                  style="fill:#FFFFFF;">
+                  <path d="M32,6C17.641,6,6,17.641,6,32c0,14.359,11.641,26,26,26s26-11.641,26-26C58,17.641,46.359,6,32,6z M32.021,16 C33.555,16,35,17.346,35,18.981C35,20.727,33.555,22,32.021,22C30.225,22,29,20.727,29,18.981C29,17.346,30.225,16,32.021,16z M39,47h-5h-4h-5v-3l5-1V30h-4v-3l8-1v17l5,1V47z"></path>
+                  </svg></a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3 d-flex align-items-stretch mb-5 mb-lg-0" data-aos="fade-up"
+            data-aos-delay="300">
+            <div class="icon-box icon-box-blue">
+              <div class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="4em" height="4em" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 359.49"><path d="M477.666 152.24v201.217c0 3.298-2.735 6.033-6.034 6.033h-52.029c-3.299 0-6.034-2.714-6.034-6.033V203.785c10.62-10.387 23.674-22.952 36.993-35.77l21.017-20.249a50.492 50.492 0 006.087 4.474zM197.013 93.506l40.059-35.046c30.44 29.82 59.953 65.866 90.086 95.636L437.009 43.728 401.63 8.348 512 0l-6.206 112.469-33.938-33.946c-24.364 24.683-81.983 79.078-106.378 103.476-30.815 30.82-45.532 31.376-76.359.548l-52.047-57.926-10.106 8.962a123.575 123.575 0 00-5.137-9.915c-3.87-6.704-8.312-12.927-13.235-18.572l.067-.058c-3.495-4.014-7.392-7.873-11.648-11.532zm-70.715 1.189a87.26 87.26 0 00-33.857 4.363l-.231.086a87.673 87.673 0 00-29.418 16.951 87.66 87.66 0 00-20.883 27.093 87.286 87.286 0 00-8.893 32.943 87.695 87.695 0 001.934 25.21 87.074 87.074 0 007.511 20.685l-41.155 39.4a4.198 4.198 0 00-.156 5.929l23.299 24.369a4.184 4.184 0 005.909.141l39.604-38.23A87.016 87.016 0 0089.4 263.973a87.577 87.577 0 0025.046 5.442 87.3 87.3 0 0033.841-4.358 87.648 87.648 0 0029.666-17.04 87.687 87.687 0 0020.879-27.085c4.978-10.012 8.099-21.141 8.901-32.955.801-11.814-.79-23.263-4.362-33.857l-.086-.231a87.7 87.7 0 00-16.963-29.405 87.384 87.384 0 00-27.066-20.887c-10.011-4.978-21.144-8.101-32.958-8.902zm-14.309 121.492c-4.613-.322-10.488-1.459-15.011-2.671v-14.187c6.004.486 20.789 1.747 26.24.514 4.09-.929 3.637-7.387.943-8.196-3.243-1.009-10.031.202-15.49-1.379-2.786-.808-5.137-2.026-7.053-3.653-1.957-1.67-3.422-3.882-4.384-6.63-.939-2.674-1.412-5.859-1.412-9.552v-4.862c0-10.395 5.732-16.587 16.167-18.331v-7.452h14.866v7.162c4.611.368 10.349 1.546 14.925 2.655v14.21c-6.239-.549-18.072-1.665-23.99-.59a5.747 5.747 0 00-1.404.432c-2.43 1.152-2.333 7.798.644 8.585 1.947.511 5.94.241 8.069.241 2.154 0 4.152.211 5.986.626 1.85.421 3.525 1.058 5.009 1.906 6.226 3.548 8.972 9.806 8.972 16.717v4.867c0 2.888-.259 5.466-.769 7.72-2.033 8.941-8.968 10.87-17.442 11.797v8.037h-14.866v-7.966zm-37.567-86.768c6.879-5.999 14.911-10.665 23.644-13.604 8.425-2.84 17.564-4.102 27.033-3.461 9.468.642 18.357 3.129 26.313 7.076 8.264 4.097 15.587 9.802 21.59 16.678l.213.225a70.156 70.156 0 0113.401 23.438l.076.209c2.781 8.355 4.017 17.42 3.381 26.804-.641 9.459-3.125 18.345-7.067 26.296a70.168 70.168 0 01-16.69 21.602c-6.876 6.003-14.908 10.67-23.641 13.611-8.416 2.835-17.56 4.099-27.03 3.457-9.456-.641-18.335-3.125-26.293-7.073l-.208-.095c-16.478-8.23-29.128-22.797-35.012-40.242l-.076-.208c-2.781-8.357-4.017-17.421-3.381-26.808.642-9.466 3.128-18.352 7.076-26.31a69.887 69.887 0 0116.671-21.595zm89.246 161.438v62.6c0 3.307-2.726 6.033-6.034 6.033h-52.029c-3.308 0-6.034-2.714-6.034-6.033v-56.096c4.159.74 8.466 1.271 12.908 1.573 7.538.508 15.186.237 22.824-.747a116.568 116.568 0 0022.36-5.12c2.02-.68 4.021-1.415 6.005-2.21zm104.665-60.788v123.388c0 3.304-2.732 6.033-6.036 6.033H210.27c-3.304 0-6.036-2.714-6.036-6.033v-89.681a117.464 117.464 0 0021.105-29.763 116.488 116.488 0 008.157-21.452 115.425 115.425 0 002.943-14.613l13.89 15.451a48.33 48.33 0 001.783 1.878c5.543 5.543 10.916 10.472 16.221 14.792zm104.664 9.188v114.2c0 3.304-2.729 6.033-6.033 6.033h-52.03c-3.303 0-6.033-2.714-6.033-6.033V251.179c6.074 1.349 12.366 1.983 18.999 1.902 16.583-.201 30.915-4.82 45.097-13.824z"/></svg></div>
+              <h4 class="title"><a href="">Prediction </a></h4>
+              <p class="description">Involves developing models to forecast the likelihood 
+                of fraudulent transactions</p>
+                <a href="#services" class="btn-read-more">Read More <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="2em" height="2em" viewBox="0 0 64 64"
+                  style="fill:#FFFFFF;">
+                  <path d="M32,6C17.641,6,6,17.641,6,32c0,14.359,11.641,26,26,26s26-11.641,26-26C58,17.641,46.359,6,32,6z M32.021,16 C33.555,16,35,17.346,35,18.981C35,20.727,33.555,22,32.021,22C30.225,22,29,20.727,29,18.981C29,17.346,30.225,16,32.021,16z M39,47h-5h-4h-5v-3l5-1V30h-4v-3l8-1v17l5,1V47z"></path>
+                  </svg></a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Services Section -->
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <div class="container">
+
+        <div class="row">
+          <div class="col-xl-6 col-lg-7" data-aos="fade-right">
+            <img src="{% static 'assets/img/about-img.jpg' %}" class="img-fluid" alt="">
+          </div>
+          <div class="col-xl-6 col-lg-5 pt-5 pt-lg-0">
+            <h3 data-aos="fade-up">About Credit Card Fraud Detection System</h3>
+            <p data-aos="fade-up">
+              The increase in credit card fraud is 
+              growing rapidly worldwide, which is the reason actions should be taken to stop 
+              fraudsters. Putting a limit on those actions would have a positive impact on the 
+              customers as their money would be recovered and retrieved back into their accounts 
+              and they won’t be charged for items or services that were not purchased by them 
+              which is the main goal of the system.
+            </p>
+            <div class="icon-box" data-aos="fade-up">
+              <i class="bx bx-receipt"></i>
+              <h4>Detection of the fraudulent transaction</h4>
+              <p> Detection of the fraudulent transactions will be 
+                made by using two machine learning techniques Logistic Regression and Random 
+                Forest those models will be used on a credit card transaction dataset. </p>
+            </div>
+
+            <div class="icon-box" data-aos="fade-up" data-aos-delay="100">
+              <i class="bx bx-cube-alt"></i>
+              <h4> Prediction and Fraud Analysis</h4>
+              <p>System will be able to do prediction and detection of  
+                fraudulent transactions. The system analyses user credit card data for various characteristics. These 
+                characteristics include user country and usual spending procedures based upon 
+                previous data of that user.  
+              </p>
+            </div>
+
+            <div class="icon-box" data-aos="fade-up" data-aos-delay="200">
+              <i class="bx bx-cube-alt"></i>
+              <h4>Transaction Report Generation </h4>
+              <p>System generate analysis and prediction reports of fraud 
+                transactions in the form of pie charts, bar graphs, etc. </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End About Section -->
+
+  
+
+    <!-- ======= Features Section ======= -->
+    <section id="features" class="features section-bg">
+      <div class="container">
+
+        <div class="row">
+          <div class="col-lg-4 mb-5 mb-lg-0" data-aos="fade-right">
+            <ul class="nav nav-tabs flex-column">
+              <li class="nav-item">
+                <a class="nav-link active show" data-bs-toggle="tab" href="#tab-1">
+                  <h4>Machine Learning Algorithms</h4>
+                  <p>Utilizing advanced machine learning algorithms, such as Logistic Regression and Random 
+                    Forest to analyze transactional data and detect anomalies indicative of fraudulent behavior.</p>
+                </a>
+              </li>
+              <li class="nav-item mt-2">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-2">
+                  <h4>Behavioral Analysis</h4>
+                  <p>Employing behavioral analysis techniques to establish baseline transaction patterns for individual customers and identify deviations that may signal potential fraud.</p>
+                </a>
+              </li>
+              <li class="nav-item mt-2">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-3">
+                  <h4>Rule-Based Filters</h4>
+                  <p> Implementing rule-based filters to flag transactions that meet predefined criteria associated with known fraud patterns, such as unusual transaction amounts, high-frequency transactions, or suspicious locations.</p>
+                </a>
+              </li>
+              <li class="nav-item mt-2">
+                <a class="nav-link" data-bs-toggle="tab" href="#tab-4">
+                  <h4>Fraud Risk Scores</h4>
+                  <p>Assigning fraud risk scores to transactions based on the likelihood of fraudulent activity, enabling prioritization and escalation of high-risk transactions for further investigation.</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-7 ml-auto" data-aos="fade-left">
+            <div class="tab-content">
+              <div class="tab-pane active show" id="tab-1">
+                <figure>
+                  <img src="{% static 'assets/img/features-1.jpeg' %}" alt="" class="img-fluid">
+                </figure>
+              </div>
+              <div class="tab-pane" id="tab-2">
+                <figure>
+                  <img src="{% static 'assets/img/features-2.png' %}" alt="" class="img-fluid">
+                </figure>
+              </div>
+              <div class="tab-pane" id="tab-3">
+                <figure>
+                  <img src="{% static 'assets/img/features-3.png' %}" alt="" class="img-fluid">
+                </figure>
+              </div>
+              <div class="tab-pane" id="tab-4">
+                <figure>
+                  <img src="{% static 'assets/img/features-4.png' %}" alt="" class="img-fluid">
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section><!-- End Features Section -->
+
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+      <div class="container">
+
+        <div class="section-title" data-aos="fade-up">
+          <h2>Contact</h2>
+          <p>Thank you for your interest in our Credit Card Fraud Detection System. We are committed to providing exceptional service and support to our clients. Whether you have inquiries about our fraud detection solutions, need assistance with integration, or have general questions, our team is here to help.</p>
+        </div>
+
+
+        <div class="row mt-5 justify-content-center" data-aos="fade-up">
+          <div class="col-lg-10">
+            <form action="forms/contact.php" method="post" role="form" class="php-email-form">
+              <div class="row">
+                <div class="col-md-6 form-group">
+                  <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required>
+                </div>
+                <div class="col-md-6 form-group mt-3 mt-md-0">
+                  <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required>
+                </div>
+              </div>
+              <div class="form-group mt-3">
+                <input type="text" class="form-control" name="subject" id="subject" placeholder="Subject" required>
+              </div>
+              <div class="form-group mt-3">
+                <textarea class="form-control" name="message" rows="5" placeholder="Message" required></textarea>
+              </div>
+              <div class="my-3">
+                <div class="loading">Loading</div>
+                <div class="error-message"></div>
+                <div class="sent-message">Your message has been sent. Thank you!</div>
+              </div>
+              <div class="text-center"><button type="submit">Send Message</button></div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Contact Section -->
+
+{% endblock MainContent  %}
+  
+
+ 

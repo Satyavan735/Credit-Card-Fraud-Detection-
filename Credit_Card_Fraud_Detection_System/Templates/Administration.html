@@ -1,0 +1,114 @@
+
+{% extends "inner-page.html" %}
+{% load static %}
+{% block pageTitle %}Administration{% endblock pageTitle %}
+{% block BreadCumb %}
+<!-- ======= Breadcrumbs Section ======= -->
+<section class="breadcrumbs">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center">
+      
+      <h2>Administration</h2>
+       
+      <ol>
+        <li><a href="{% url 'dashboard' %}">Home</a></li>
+     
+
+        <li>Administration</li>
+      </ol>
+    </div>
+
+  </div>
+</section><!-- End Breadcrumbs Section -->
+
+{% endblock BreadCumb %}
+
+
+{% block content %}
+<section class="inner-page contact">
+ 
+  <div class="container-sm " data-aos="fade-up" style="width: 65rem;">
+    
+    <div class="card ">
+      <div class="card-header bg-dark text-center ">
+        <div class="pt-2 pb-2 text-white" >
+          <h2>Upload Credit Card Dataset</h2>
+          
+        </div>
+      </div>
+      <div class="card-body">
+       
+   
+      <div  data-aos="fade-up">
+        <form action="/upload_dataset/" method="post" role="form" class="php-email-form shadow-none">
+          {% csrf_token %}
+          <div class="row">
+            <div class="col-md-6">
+
+              <div class="row">
+                <div class="col-md-12 form-group ">
+                  <label for="name" >File Name:</label>
+                  <input type="text" name="datasetname" class="form-control" id="name" placeholder="File Name " required>
+                  <input type="text" name="dawonloadUrl"  id="dawonloadUrl" hidden>
+                  <input type="text" name="ofilename" id="ofilename" hidden>
+                </div>
+              </div>
+              <div class="row">
+              <div class="form-group col-md-12">
+                <label for="Description">Description of the File</label>
+                <textarea class="form-control " name="description" rows="5" placeholder="Description" id="Description" required></textarea>
+              </div>
+            </div>
+              
+          <div class="text-center"><button type="submit">Submit</button></div>
+        </form>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3 ">
+                <label >Upload a File</label>
+                <div class="form-group mb-3">
+                    <input type="file" class="form-control" id="file-input" >
+                  
+                  
+                </div>
+                <button type="button" id="upload_btn" onclick="upload()" class="btn btn-warning text-white"><svg xmlns="http://www.w3.org/2000/svg" width="1.5rem" height="1.5rem" viewBox="0 0 512 512" fill="white" ><path d="M398.1 233.2c0-1.2.2-2.4.2-3.6 0-65-51.8-117.6-115.7-117.6-46.1 0-85.7 27.4-104.3 67-8.1-4.1-17.2-6.5-26.8-6.5-29.5 0-54.1 21.9-58.8 50.5C57.3 235.2 32 269.1 32 309c0 50.2 40.1 91 89.5 91H224v-80h-48.2l80.2-83.7 80.2 83.6H288v80h110.3c45.2 0 81.7-37.5 81.7-83.4 0-45.9-36.7-83.2-81.9-83.3z"></path></svg> &nbsp;Upload File</button>
+                <button type="button" class="btn btn-warning  text-white d-none" id="loading_btn"  disabled>
+                  <span class="spinner-border  spinner-border-sm " role="status" aria-hidden="true"></span>
+                  Uploading...
+                </button>
+                <button type="button" class="btn btn-secondary text-white d-none" id="cancel_btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="1.5rem" height="1.5rem" viewBox="0 0 48 48" id="Cancel"><path d="M24 4C12.95 4 4 12.95 4 24s8.95 20 20 20 20-8.95 20-20S35.05 4 24 4zm10 27.17L31.17 34 24 26.83 16.83 34 14 31.17 21.17 24 14 16.83 16.83 14 24 21.17 31.17 14 34 16.83 26.83 24 34 31.17z" fill="#ffffff" class="color000000 svgShape"></path><path fill="none" d="M0 0h48v48H0z"></path></svg>
+                  Cancel upload</button>
+              </div>
+              <div id="progress_wrapper" class="d-none">
+                <label id="progress_status">0% uploaded</label>
+                <label id="file_size" class="text-right" style="float:right;">filesize</label>
+                <div class="progress mb-3">
+                  <div class="progress-bar  progress-bar-striped  progress-bar-animated bg-warning" id="progress" >
+                    <span id="upload_percent" class="text-white ml-lg-3" >0%</span>
+                  </div>
+                </div>
+                
+              </div>
+                    <div id="alert_wrapper"></div>
+            </div>
+          </div>
+          
+        
+      </div>
+   
+      
+    
+      </div>
+      
+    </div>
+  
+
+
+  
+
+  </div>
+</section><!-- End Contact Section -->
+
+{% endblock content %}

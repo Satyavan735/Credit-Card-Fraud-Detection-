@@ -1,0 +1,521 @@
+
+{% extends "inner-page.html" %}
+
+{% block pageTitle %}Data Analysis{% endblock pageTitle %}
+
+{% block BreadCumb %}
+<!-- ======= Breadcrumbs Section ======= -->
+<section class="breadcrumbs">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center">
+      
+      <h2>Data Analysis</h2>
+       
+      <ol>
+        <li><a href="{% url 'dashboard' %}">Home</a></li>
+     
+
+        <li><a href="{% url 'reports' %}">Reports</a></li>
+        <li>Data Analysis</li>
+      </ol>
+    </div>
+
+  </div>
+</section><!-- End Breadcrumbs Section -->
+
+{% endblock BreadCumb %}
+
+{% block content %}
+<section class="inner-page" id="table-container">
+  <div class="container-xl" data-aos="fade-up" >
+    <div class="section-title" >
+      <h2>Algorithm and Accuracy Score </h2>
+    </div>
+    <div class="container">
+      <div class="row ">
+      <div class="col-xl-3 col-lg-3">
+      <div class="card cardstyle l-bg-cherry" >
+      <div class="card-statistic-3 p-4">
+      <div class="card-icon card-icon-large"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 102.34 122.88" width="20" height="20" style="fill: white;"><title>data</title><path d="M57.53,88.57c.28,1.32,2.42,2.65,5.75,3.76a52.88,52.88,0,0,0,16,2.21,52.78,52.78,0,0,0,16-2.21c3.58-1.19,5.79-2.64,5.79-4h0V78.57a19.32,19.32,0,0,1-4.82,2.28,55.84,55.84,0,0,1-17,2.38,55.81,55.81,0,0,1-17-2.38,19.45,19.45,0,0,1-4.77-2.24v10ZM20,57.75a2.83,2.83,0,0,1-2.69-2.93A2.79,2.79,0,0,1,20,51.9h22.9a2.83,2.83,0,0,1,2.68,2.92,2.79,2.79,0,0,1-2.68,2.93Zm65.85-40h9.61a6.73,6.73,0,0,1,4.84,2,6.82,6.82,0,0,1,2,4.83V57.25H96.42V24.64a1,1,0,0,0-1-1H85.84V57.25H80V6.86a1,1,0,0,0-.28-.7,1,1,0,0,0-.7-.28H6.82a1,1,0,0,0-.69.28,1,1,0,0,0-.28.7V88.38a.94.94,0,0,0,1,1H45v5.89H22.31v10.93a1,1,0,0,0,.28.69,1,1,0,0,0,.7.28H45V113H23.32a6.77,6.77,0,0,1-4.84-2,6.84,6.84,0,0,1-2-4.84V95.24H6.86a6.77,6.77,0,0,1-4.84-2,6.85,6.85,0,0,1-2-4.84V6.86A6.77,6.77,0,0,1,2,2,6.83,6.83,0,0,1,6.86,0H79a6.73,6.73,0,0,1,4.83,2,6.79,6.79,0,0,1,2,4.84V17.79ZM20,26.35a2.83,2.83,0,0,1-2.68-2.92A2.79,2.79,0,0,1,20,20.5H65.79a2.84,2.84,0,0,1,2.68,2.93,2.78,2.78,0,0,1-2.68,2.92Zm0,15.7a2.83,2.83,0,0,1-2.68-2.92A2.79,2.79,0,0,1,20,36.2H65.79a2.83,2.83,0,0,1,2.68,2.93,2.78,2.78,0,0,1-2.68,2.92Zm43.3,35.3a52.91,52.91,0,0,0,16,2.2,52.81,52.81,0,0,0,16-2.2c3.58-1.19,5.79-2.64,5.79-4S99,70.44,95.38,69.24a52.81,52.81,0,0,0-16-2.2,52.91,52.91,0,0,0-16,2.2c-7.59,2.54-7.8,5.51,0,8.11Zm37.9,30.24a19.6,19.6,0,0,1-4.81,2.28,56.17,56.17,0,0,1-17,2.37,56.15,56.15,0,0,1-17-2.37,19.82,19.82,0,0,1-4.77-2.25v9.3c.28,1.32,2.42,2.65,5.75,3.76a52.91,52.91,0,0,0,16,2.2,52.81,52.81,0,0,0,16-2.2,13.06,13.06,0,0,0,5.18-2.74c.74-.8.62-1.33.62-2.29v-8.06Zm-43.65-4.7c.28,1.32,2.42,2.65,5.75,3.76a52.91,52.91,0,0,0,16,2.2,52.81,52.81,0,0,0,16-2.2c3.58-1.2,5.79-2.64,5.79-4.06h0v-9a19.68,19.68,0,0,1-4.82,2.28,56.17,56.17,0,0,1-17,2.37,56.15,56.15,0,0,1-17-2.37,19.82,19.82,0,0,1-4.77-2.25v9.3Z"/></svg></div>
+      <div class="mb-4">
+      <h5 class="card-title mb-0">Transactions count</h5>
+      </div>
+      <div class="row align-items-center mb-2 d-flex">
+      <div class="col-8 d-flex">
+      <h2 class="d-flex align-items-center mb-0">
+      {{datasetInfo.num_records}}
+      </h2>
+      </div>
+      <div class="col-4 text-right">
+      <span> {{datasetInfo.num_records}}</span>
+      </div>
+      </div>
+      <div class="progress mt-1 " data-height="8" style="height: 8px;">
+      <div class="progress-bar l-bg-cyan" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+      </div>
+      </div>
+      </div>
+      </div>
+      <div class="col-xl-3 col-lg-3">
+      <div class="card  cardstyle l-bg-blue-dark">
+      <div class="card-statistic-3 p-4">
+      <div class="card-icon card-icon-large"><?xml version="1.0" encoding="utf-8"?><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 122.88 120.5"  width="20" height="20" style="fill: white;enable-background:new 0 0 122.88 120.5;" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M64.82,68.27l48.4,0.8c0,17.19-8.55,33.26-22.81,42.86L64.82,68.27L64.82,68.27z M59.99,59.92L59.44,3.63 L59.41,0l3.61,0.25h0.01h0.01c4.56,0.32,8.98,1.12,13.21,2.33c4.23,1.21,8.29,2.86,12.13,4.87c19.67,10.34,33.27,30.56,34.34,54.02 l0.16,3.61l-3.61-0.11l-56.02-1.72l-3.23-0.1L59.99,59.92L59.99,59.92z M66.19,7.33l0.48,49.31l49.06,1.5 c-2.1-19.45-13.88-36.02-30.48-44.74c-3.41-1.79-7.04-3.26-10.84-4.35C71.74,8.28,69,7.71,66.19,7.33L66.19,7.33z M55.19,65.31 l27.6,47.8c-8.38,4.84-17.92,7.39-27.6,7.39C24.71,120.5,0,95.78,0,65.31c0-29.57,23.31-53.9,52.86-55.14L55.19,65.31L55.19,65.31z"/></g></svg></div>
+      <div class="mb-2">
+      <h5 class="card-title mb-0">Data Shape</h5>
+      </div>
+      <div class="row align-items-center  d-flex">
+      <div class="col-6">
+        <span>Legit Shape</span>
+
+      </div>
+      <div class="col-6 text-right">
+        <h4 class="d-flex align-items-center mb-0">
+          {{datasetInfo.legitDshape}}
+          </h4>
+      </div>
+      </div>
+      <div class="row align-items-center mb-2 d-flex">
+        <div class="col-6">
+          <span>Fraud Shape</span>
+        </div>
+        <div class="col-6 text-right">
+    
+        <h4 class="d-flex align-items-center mb-0">
+          {{datasetInfo.FraudDshape}}
+          </h4>
+        </div>
+        </div>
+      <div class="progress mt-1 " data-height="8" style="height: 8px;">
+      <div class="progress-bar l-bg-green" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+      </div>
+      </div>
+      </div>
+      </div>
+      <div class="col-xl-3 col-lg-3">
+      <div class="card cardstyle l-bg-green-dark">
+      <div class="card-statistic-3 p-4">
+      <div class="card-icon card-icon-large"><svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122.88 96.21" width="20" height="20" style="fill: white;"><defs><style>.cls-1{fill-rule:evenodd;}</style></defs><title>value</title><path class="cls-1" d="M0,42H23.21V87H0V42ZM52.46,15.66,63.38.62A1.5,1.5,0,0,1,64.59,0h43.23a1.5,1.5,0,0,1,1.3.74L120,15.62a1.53,1.53,0,0,1,0,2.06h0L87.67,52.32a1.5,1.5,0,0,1-2.12.08l-.09-.1-33-34.61a1.18,1.18,0,0,1-.17-.22v0h0a1.56,1.56,0,0,1-.23-.8,1.45,1.45,0,0,1,.38-1Zm24.66,2.5,9.43,28.27,9.23-28.27Zm21.82,0L90.07,45.34l25.34-27.18ZM83.05,45.42,74,18.16H57.09l26,27.26ZM67.45,3l7.63,11.06L83.23,3ZM89.26,3l8.5,11.06L105,3Zm18.63,1.13-7.25,11H115.9l-8-11Zm-13.09,11L86.23,4,78,15.14Zm-22.63,0-7.61-11-8,11Zm-43.87,68V45.65H45.18c7.16,1.28,14.32,5.16,21.47,9.66H79.77c5.93.36,9,6.38,3.27,10.33C78.45,69,72.38,68.82,66.15,68.27c-4.29-.22-4.47,5.55,0,5.57,1.56.12,3.25-.25,4.72-.25C78.64,73.58,85,72.1,88.94,66l2-4.59,19.51-9.66c9.76-3.22,16.69,7,9.5,14.1A255.62,255.62,0,0,1,76.47,91.38c-10.76,6.55-21.53,6.33-32.28,0L28.3,83.18Z"/></svg></div>
+      <div class="mb-4">
+      <h5 class="card-title mb-0">Unique Target Values</h5>
+      </div>
+      <div class="row align-items-center mb-2 d-flex">
+      <div class="col-8">
+      <h2 class="d-flex align-items-center mb-0">
+      {{datasetInfo.uniquetarget}}
+      </h2>
+      </div>
+      <div class="col-4 text-right">
+      <span>[0 1]</span>
+      </div>
+      </div>
+      <div class="progress mt-1 " data-height="8" style="height: 8px;">
+      <div class="progress-bar l-bg-orange" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+      </div>
+      </div>
+      </div>
+      </div>
+      <div class="col-xl-3 col-lg-3">
+      <div class="card cardstyle l-bg-orange-dark">
+      <div class="card-statistic-3 p-4">
+      <div class="card-icon card-icon-large"><?xml version="1.0" encoding="utf-8"?><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 122.88 94.27"  width="20" height="20" style="fill: white;enable-background:new 0 0 122.88 94.27;" xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M12.04,27.72h9.43L44.56,1.86c2.05-2.3,5.61-2.5,7.9-0.45v0c2.3,2.05,2.5,5.61,0.45,7.91l-16.42,18.4h50.32 L70.39,9.32c-2.05-2.3-1.85-5.86,0.45-7.91h0c2.3-2.05,5.85-1.85,7.91,0.45l23.08,25.86l9.02,0l0.12,0l8.47,0 c1.9,0,3.45,1.55,3.45,3.45v9.73c0,1.9-1.55,3.45-3.45,3.45h-7.33l-3.77,47.53c-0.1,1.31-1.08,2.39-2.39,2.39H16.94 c-1.31,0-2.29-1.08-2.39-2.39l-3.77-47.53H3.45C1.55,44.35,0,42.8,0,40.9v-9.73c0-1.9,1.55-3.45,3.45-3.45l8.47,0L12.04,27.72 L12.04,27.72z M77.67,46.22h10.91v31.53l-10.91,0V46.22L77.67,46.22z M56.45,46.22h10.9v31.53l-10.9,0V46.22L56.45,46.22z M35.23,46.22h10.91v31.53l-10.91,0V46.22L35.23,46.22z"/></g></svg></div>
+      <div class="mb-4">
+      <h5 class="card-title mb-0">Null Values</h5>
+      </div>
+      <div class="row align-items-center mb-2 d-flex">
+      <div class="col-8">
+      <h2 class="d-flex align-items-center mb-0">
+      {{datasetInfo.NullValue}}
+      </h2>
+      </div>
+      <div class="col-4 text-right">
+      <span>{{datasetInfo.NullValue}}</span>
+      </div>
+      </div>
+      <div class="progress mt-1 " data-height="8" style="height: 8px;">
+      <div class="progress-bar l-bg-cyan" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+      </div>
+      </div>
+      </div>
+      </div>
+      </div>
+      <div class="row ">
+        <div class="col-xl-3 col-lg-3">
+        <div class="card cardstyle l-bg-cherry1" >
+        <div class="card-statistic-3 p-4">
+        <div class="card-icon card-icon-large"><svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 512 512" width="20" height="20" style="fill: white;"><path d="M256 59.55c108.5 0 196.45 87.96 196.45 196.45S364.5 452.45 256 452.45c-108.49 0-196.45-87.96-196.45-196.45S147.51 59.55 256 59.55zM256 0c70.68 0 134.69 28.66 181.02 74.98C483.34 121.31 512 185.31 512 256c0 70.69-28.66 134.7-74.98 181.02C390.7 483.34 326.69 512 256 512c-70.69 0-134.69-28.66-181.02-74.98C28.66 390.69 0 326.68 0 256c0-70.69 28.66-134.69 74.98-181.02C121.31 28.66 185.31 0 256 0zm163.28 92.72C377.49 50.94 319.76 25.09 256 25.09c-63.77 0-121.5 25.85-163.28 67.63C50.94 134.5 25.09 192.23 25.09 256c0 63.76 25.85 121.49 67.63 163.28 41.78 41.78 99.51 67.63 163.28 67.63 63.77 0 121.5-25.85 163.28-67.63 41.78-41.78 67.63-99.51 67.63-163.28 0-63.77-25.85-121.5-67.63-163.28zM286.15 218.77c-.59-6.7-3.28-11.86-8.06-15.61-3.31-2.59-7.63-4.29-12.92-5.08v38.85l9.64 2.18c9.17 2.01 17.31 4.65 24.39 7.98 7.04 3.33 12.97 7.33 17.79 11.94 4.82 4.56 8.48 9.89 10.95 15.87 2.48 6.01 3.76 12.75 3.84 20.16-.08 11.77-3.06 21.84-8.91 30.28-5.88 8.41-14.33 14.89-25.33 19.37-9.18 3.75-19.98 5.92-32.37 6.52v21.07h-14.93v-21.08c-12.43-.64-23.48-2.9-33.13-6.81-11.6-4.65-20.6-11.73-27-21.24-6.44-9.51-9.72-21.54-9.9-36.08h43.08c.34 5.97 1.96 11 4.77 14.97 2.86 4.01 6.79 7.04 11.77 9.08 3.17 1.32 6.64 2.21 10.41 2.69v-41l-13.35-3.1c-16.11-3.7-28.78-9.68-38.08-17.95-9.26-8.27-13.86-19.45-13.82-33.57-.04-11.51 3.07-21.62 9.3-30.28 6.23-8.65 14.84-15.39 25.89-20.25 9.01-3.94 19.02-6.28 30.06-7.01V139.7h14.93v20.94c11.39.69 21.49 3.06 30.28 7.08 10.66 4.9 18.89 11.73 24.78 20.51 5.89 8.79 8.87 18.94 9 30.54h-43.08zm-35.91-20.69c-2.6.38-4.93.96-6.99 1.75-3.88 1.54-6.78 3.63-8.7 6.23-1.96 2.64-2.94 5.67-3.03 9.04-.09 2.82.47 5.25 1.71 7.38 1.23 2.13 3.07 3.97 5.45 5.58 2.4 1.63 5.3 3.03 8.66 4.23.94.33 1.91.65 2.9.95v-35.16zm14.93 115.64c2.77-.41 5.3-1.05 7.59-1.94 4.26-1.62 7.55-3.88 9.85-6.78 2.31-2.94 3.5-6.27 3.54-10.02-.04-3.5-1.15-6.52-3.28-9.04-2.13-2.52-5.38-4.69-9.77-6.53-2.31-.98-4.96-1.92-7.93-2.82v37.13z"/></svg></div>
+        <div class="mb-3">
+        <h5 class="card-title mb-0">Percentage of Normal Transactions</h5>
+        </div>
+        <div class="row align-items-center mb-2 d-flex">
+        <div class="col-8">
+        <h2 class="d-flex align-items-center mb-0">
+        {{datasetInfo.percentageNT}}%
+        </h2>
+        </div>
+        <div class="col-4 text-right">
+        <span>{{datasetInfo.percentageNT}}%</span>
+        </div>
+        </div>
+        <div class="progress mt-1 " data-height="8" style="height: 8px;">
+        <div class="progress-bar l-bg-cyan1" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+        </div>
+        </div>
+        </div>
+        </div>
+        <div class="col-xl-3 col-lg-3">
+        <div class="card  cardstyle l-bg-blue-dark1">
+        <div class="card-statistic-3 p-4">
+        <div class="card-icon card-icon-large"><svg xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 511 512.35" width="20" height="20" style="fill: white;"><path d="M162.62 21.9c-5.49 5.43-10.63 12.02-15.42 19.71-17.37 27.82-30.33 69.99-39.92 123.16-56.3 10.64-91.06 34.14-89.9 58.14 1.04 21.74 28.46 38.41 69.67 49.92-2.71 8.38-2.07 9.82 1.6 20.13-30.78 12.98-62.94 52.4-88.65 86.93l100.03 67.61-35.32 64.85h384.41l-37.26-64.85L511 378.63c-29.08-40.85-64.19-75.56-86.12-84.98 4.63-12.02 5.44-14.12 1.56-20.79 41.21-11.72 68.23-28.84 68.17-51.47-.06-24.68-35.5-48.38-88.31-56.62-12.64-53.5-25.22-95.62-41.23-123.27-2.91-5.02-5.93-9.57-9.09-13.62-47.66-61.12-64.36-2.69-98.14-2.76-39.17-.08-44.15-53.69-95.22-3.22zm67.12 398.37c-3.57 0-6.47-2.9-6.47-6.47s2.9-6.47 6.47-6.47h10.52c1.38 0 2.66.44 3.7 1.17 3.77 2.1 7.46 3.33 11.01 3.42 3.54.09 7.14-.96 10.8-3.45a6.515 6.515 0 0 1 3.61-1.11l12.78-.03c3.57 0 6.46 2.9 6.46 6.47s-2.89 6.47-6.46 6.47h-10.95c-5.46 3.27-10.98 4.67-16.54 4.53-5.44-.14-10.78-1.77-16.01-4.53h-8.92zm-69.12-140.78c60.43 21.74 120.87 21.38 181.3 1.83-58.45 4.75-122.79 3.62-181.3-1.83zm208.37-.86c20.89 70.63-68.53 106.5-101.95 27.98h-22.11c-34.12 78.28-122.14 44.17-102.16-28.94-7.31-.8-14.51-1.68-21.56-2.62l-.32 1.88-.59 3.56-3.48 20.87c-30.39-6.72-13.36 71.77 14.26 64.87 4.22 12.18 7.69 22.62 11.26 32.19 36.81 98.83 190.88 104.81 226.95 6.36 3.78-10.32 6.85-21.64 11.24-35.39 25.44 4.06 46.35-73.31 15.34-67.63l-3.19-21.05-.55-3.65-.23-1.54c-7.47 1.16-15.12 2.2-22.91 3.11zM123.7 176.34l7.43-25.43c48.16 40.42 214.59 34.09 250.87 0l6.26 25.43c-42.31 44.75-219.33 38.67-264.56 0z"/></svg></div>
+        <div class="mb-3">
+        <h5 class="card-title mb-0">Percentage of Fraud Transactions</h5>
+        </div>
+        <div class="row align-items-center mb-2 d-flex">
+        <div class="col-8">
+        <h2 class="d-flex align-items-center mb-0">
+        {{datasetInfo.percentageFT}}%
+        </h2>
+        </div>
+        <div class="col-4 text-right">
+        <span>{{datasetInfo.percentageFT}}%</span>
+        </div>
+        </div>
+        <div class="progress mt-1 " data-height="8" style="height: 8px;">
+        <div class="progress-bar l-bg-green1" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+        </div>
+        </div>
+        </div>
+        </div>
+        <div class="col-xl-3 col-lg-3">
+        <div class="card cardstyle l-bg-green-dark1">
+        <div class="card-statistic-3 p-4">
+        <div class="card-icon card-icon-large"><?xml version="1.0" encoding="utf-8"?><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 117.34 122.88" width="20" height="20" style="fill: white;enable-background:new 0 0 117.34 122.88;"  xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M85.14,14.83L43.26,40.28h11.91l30.92-18.79l4.54-2.76l13.09,21.55h7.62c1.66,0,3.16,0.68,4.25,1.76l0,0 c1.09,1.09,1.77,2.59,1.77,4.24v70.59c0,1.65-0.68,3.15-1.76,4.23v0.01c-1.09,1.09-2.59,1.76-4.25,1.76l-105.33,0 c-1.66,0-3.16-0.67-4.25-1.76v-0.01C0.68,120.02,0,118.52,0,116.88V46.28c0-1.65,0.68-3.16,1.76-4.24 c1.09-1.09,2.59-1.76,4.25-1.76h2.5L73.53,0.77v0C74.36,0.27,75.3,0,76.27,0c0.42,0,0.84,0.05,1.25,0.15 c1.36,0.33,2.54,1.19,3.26,2.39v0l6.63,10.91L85.14,14.83L85.14,14.83L85.14,14.83z M5.89,45.62c-0.23,0.25-0.42,0.53-0.56,0.84 v8.69h106.68v-8.87c0-0.19-0.07-0.36-0.19-0.47h-0.01c-0.12-0.12-0.29-0.2-0.48-0.2H6.01C5.97,45.61,5.93,45.61,5.89,45.62 L5.89,45.62z M15.98,84.71h19.05v7.13H15.98V84.71L15.98,84.71z M15.98,101.59h53.25v6.43H15.98V101.59L15.98,101.59z M86.21,84.71 h19.05v7.13H86.21V84.71L86.21,84.71z M62.8,84.71h19.05v7.13H62.8V84.71L62.8,84.71z M39.39,84.71h19.05v7.13H39.39V84.71 L39.39,84.71z M112.01,75.14H5.33v41.73c0,0.19,0.07,0.36,0.2,0.48l0.01,0c0.13,0.13,0.3,0.2,0.47,0.2l105.33,0 c0.18,0,0.35-0.08,0.48-0.2l0,0c0.13-0.13,0.2-0.3,0.2-0.48v0V75.14L112.01,75.14z"/></g></svg></div>
+        <div class="mb-3">
+        <h5 class="card-title mb-0">Total Number of Fraud Transactions</h5>
+        </div>
+        <div class="row align-items-center mb-2 d-flex">
+        <div class="col-8">
+        <h2 class="d-flex align-items-center mb-0">
+        {{datasetInfo.countFT}}
+        </h2>
+        </div>
+        <div class="col-4 text-right">
+        <span>{{datasetInfo.countFT}}</span>
+        </div>
+        </div>
+        <div class="progress mt-1 " data-height="8" style="height: 8px;">
+        <div class="progress-bar l-bg-orange1" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+        </div>
+        </div>
+        </div>
+        </div>
+        <div class="col-xl-3 col-lg-3">
+        <div class="card cardstyle l-bg-orange-dark1">
+        <div class="card-statistic-3 p-4">
+        <div class="card-icon card-icon-large"><?xml version="1.0" encoding="utf-8"?><svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 117.75 122.88"  width="20" height="20" style="fill: white;enable-background:new 0 0 117.75 122.88;"  xml:space="preserve"><style type="text/css">.st0{fill-rule:evenodd;clip-rule:evenodd;}</style><g><path class="st0" d="M16.92,104.37H0l0.07,1.87c0.14,3.79,0.9,7.19,2.57,10.01c1.71,2.9,4.33,5.14,8.15,6.52l0.61,0.11h95.9 l-0.29-0.3c2.5-0.37,4.71-1.15,6.48-2.6c2.74-2.24,4.29-5.9,4.04-11.85h0l0.22-108.1H31.5C21.28-0.42,16.73,5.32,16.93,14.4h-0.01 L16.92,104.37L16.92,104.37L16.92,104.37z M98.02,58.53H86.7v-1.79c0-1.91-0.13-3.15-0.39-3.73c-0.26-0.59-0.81-0.89-1.68-0.89 c-0.69,0-1.21,0.26-1.55,0.76c-0.34,0.51-0.52,1.27-0.52,2.29c0,1.69,0.35,2.88,1.06,3.55c0.69,0.68,2.73,1.99,6.11,3.95 c2.87,1.66,4.84,2.93,5.88,3.81c1.04,0.89,1.93,2.13,2.64,3.74c0.72,1.62,1.08,3.62,1.08,6.03c0,3.84-0.97,6.86-2.91,9.06 c-1.94,2.19-4.87,3.54-8.75,4.06v4.05h-5.23v-4.16c-3.03-0.28-5.67-1.4-7.93-3.33c-2.26-1.93-3.39-5.3-3.39-10.11V73.7h11.32v2.64 c0,2.9,0.11,4.7,0.35,5.4c0.23,0.7,0.8,1.05,1.69,1.05c0.77,0,1.34-0.25,1.71-0.73c0.37-0.49,0.56-1.22,0.56-2.18 c0-2.42-0.18-4.15-0.54-5.19c-0.35-1.04-1.56-2.18-3.64-3.41c-3.46-2.07-5.8-3.59-7.05-4.56c-1.24-0.98-2.32-2.34-3.22-4.11 c-0.91-1.76-1.36-3.75-1.36-5.98c0-3.22,0.96-5.75,2.87-7.59c1.92-1.84,4.79-2.97,8.62-3.4V42.2h5.23v3.45 c3.5,0.43,6.11,1.54,7.85,3.35c1.73,1.81,2.61,4.31,2.61,7.49C98.13,56.94,98.1,57.62,98.02,58.53L98.02,58.53z M34.63,64.28 c-0.99,0-1.79-0.81-1.79-1.81c0-1,0.8-1.81,1.79-1.81h19.25c0.99,0,1.79,0.81,1.79,1.81c0,1-0.8,1.81-1.79,1.81H34.63L34.63,64.28z M34.63,27.32c-1,0-1.81-0.8-1.81-1.8c0-0.99,0.81-1.8,1.81-1.8h63.88c1,0,1.81,0.8,1.81,1.8c0,0.99-0.81,1.8-1.81,1.8H34.63 L34.63,27.32z M34.63,45.8c-1,0-1.8-0.81-1.8-1.8c0-1,0.81-1.8,1.8-1.8h29.53c1,0,1.8,0.81,1.8,1.8s-0.81,1.8-1.8,1.8H34.63 L34.63,45.8z M97.22,114.19c0.33,1.73,1,3.43,2.05,5.09H11.7c-2.79-1.07-4.71-2.74-5.96-4.85c-1.07-1.82-1.68-4-1.94-6.44h93.55 C96.91,110.08,96.83,112.15,97.22,114.19L97.22,114.19L97.22,114.19z M103.78,119.26c-1.7-1.89-2.65-3.8-3.02-5.75 c-0.41-2.15-0.12-4.41,0.65-6.78l0.77-2.36H20.53V14.4h-0.01c0.01-7.14,2.87-11.35,10.71-10.79l0.2,0.01h82.49v104.49l0.01,0.08 c0.21,4.69-0.84,7.44-2.72,8.98C109.44,118.63,106.83,119.15,103.78,119.26L103.78,119.26L103.78,119.26z"/></g></svg></div>
+        <div class="mb-3">
+        <h5 class="card-title mb-0">Total No of Legit Transaction</h5>
+        </div>
+        <div class="row align-items-center mb-2 d-flex">
+        <div class="col-8">
+        <h2 class="d-flex align-items-center mb-0">
+        {{datasetInfo.countNT}}
+        </h2>
+        </div>
+        <div class="col-4 text-right">
+        <span>{{datasetInfo.countNT}}</span>
+        </div>
+        </div>
+        <div class="progress mt-1 " data-height="8" style="height: 8px;">
+        <div class="progress-bar l-bg-cyan1" role="progressbar" data-width="25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100" style="width: 25%;"></div>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        
+      </div>
+     
+   
+</div> 
+
+</section>
+<section  class="contact">
+  <div class="container-xl"  data-aos="fade-up">
+
+    <div class="section-title" >
+      <h2>Data Visualization</h2>
+    </div>
+
+    
+      <div class="clearfix"></div>
+    
+      <div class="row">
+        <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Line graph<small>Average of Fraud and Valid Transaction</small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <canvas id="lineChart"></canvas>
+            </div>
+          </div>
+        </div>
+    
+        <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Bar graph <small>Total Value Fraud and Normal Transaction</small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content">
+              <canvas id="mybarChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="clearfix"></div>
+      <div class="row">
+        <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Radar <small>Amount Comparison Fraud and Valid Transaction</small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content1">
+              <canvas id="canvasRadar"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Pie Graph Chart <small>Credit Card Transactions percentage</small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content1">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+        </div>
+        {% comment %} <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Donut Graph <small>Statistical Measures Valid Transaction </small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content1">
+              <canvas id="canvasDoughnut"></canvas>
+            </div>
+          </div>
+        </div> {% endcomment %}
+      </div>
+      <div class="clearfix"></div>
+      {% comment %} <div class="row">
+        <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Pie Graph Chart <small>Credit Card Transactions percentage</small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content1">
+              <canvas id="pieChart"></canvas>
+            </div>
+          </div>
+        </div>
+    
+        <div class="col-md-6 col-sm-6  ">
+          <div class="x_panel">
+            <div class="x_title">
+              <h2>Pie Area Graph <small>Statistical Measures Fraud Transaction</small></h2>
+              <ul class="nav navbar-right panel_toolbox">
+                <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                </li>
+                <li class="dropdown">
+                  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                      <a class="dropdown-item" href="#">Settings 1</a>
+                      <a class="dropdown-item" href="#">Settings 2</a>
+                    </div>
+                </li>
+                <li><a class="close-link"><i class="fa fa-close"></i></a>
+                </li>
+              </ul>
+              <div class="clearfix"></div>
+            </div>
+            <div class="x_content1">
+              <canvas id="polarArea"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>  {% endcomment %}
+    
+    
+ 
+ 
+
+  </div>
+  
+</section>
+
+    <!-- ======= Discription Section ======= -->
+    <section id="portfolio" class="portfolio section-bg">
+      <div class="container">
+
+        <div class="section-title" data-aos="fade-up">
+          <h2>Summary of Dataset</h2>
+          <p>Summary of Dataset contains the Transactions Information,Random Sample Records,
+            Statistical Measures of Legit and Fraudulent Transactions,Dataset Information.
+          </p>
+        </div>
+
+        <div class="row" data-aos="fade-up">
+          <div class="col-lg-12 d-flex justify-content-center">
+            <ul id="portfolio-flters">
+              <li data-filter="*" class="filter-active">All</li>
+              <li data-filter=".filter-app">Transactions Information</li>
+              <li data-filter=".filter-card">Random Sample Records</li>
+              <li data-filter=".filter-web">Statistical measures</li>
+              <li data-filter=".filter-web1">Dataset Information</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row portfolio-container" data-aos="fade-up">
+
+          <div class="col-lg-12 col-md-12 portfolio-item filter-app">
+            <div class="portfolio-wrap">
+                <h4 class="mb-lg-4">Top 5 Transactions Information</h4>
+              
+                <div class="portfolio-table">{{datasetInfo.first5row | safe }}</div>
+            </div>
+          </div>
+
+          <div class="col-lg-12 col-md-12 portfolio-item filter-web">
+            <div class="portfolio-wrap">
+              
+                <h4 class="mb-lg-4">Statistical Measures of the Dataset</h4>
+                <div class="d-flex justify-content-between">
+                  <div class=" list-group bg-white rounded" style="width:39rem;">
+                   
+                      <a href="#" class="list-group-item list-group-item-action text-white border-0 bg-warning" aria-current="true">
+                        Legit Transactions Amount Summary
+                      </a>
+                     {{legit_paragraphs | safe}}
+                    
+                  </div>
+                  <div class=" list-group bg-white rounded" style="width:39rem;">
+                   
+                    <a href="#" class="list-group-item list-group-item-action text-white border-0 bg-warning" aria-current="true">
+                      Fraud Transactions Amount Summary
+                    </a>
+                    {{fraud_paragraphs | safe}}
+                </div>
+                </div>
+              
+             
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 portfolio-item filter-web1">
+            <div class="portfolio-wrap">
+             
+              <h4 class="mb-lg-4">Dataset Statistical Information</h4>
+              <div class="portfolio-table">{{dataset_info_stat | safe}}</div>
+           
+            </div>
+          </div>
+
+          <div class="col-lg-12 col-md-12 portfolio-item filter-card ">
+            <div class="portfolio-wrap">
+             
+                <h4 class="mb-lg-4">Random Sample Records</h4>
+                <div class="portfolio-table">{{datasetInfo.RandomRecords | safe }}</div>
+           
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section><!-- End Discription Section -->
+{% endblock content %}
+

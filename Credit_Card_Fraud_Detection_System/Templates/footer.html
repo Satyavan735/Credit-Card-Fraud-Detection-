@@ -1,0 +1,628 @@
+ {% load static %}
+ <!-- ======= Footer ======= -->
+ <footer id="footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-3 col-md-6">
+            <div class="footer-info">
+              <h3>CREDIT CARD
+                FRAUD DETECTION SYSTEM </h3>
+              <p>
+                Shiv Colony,Dange Chowk,<br>
+                Wakad,Pune <br><br>
+                <strong>Phone:</strong> 8262982376<br>
+                <strong>Email:</strong> satyavan123@gmail.com<br>
+              </p>
+              <div class="social-links mt-3">
+                <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
+                <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+                <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
+                <a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>
+                <a href="#" class="linkedin"><i class="bx bxl-linkedin"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6 footer-links">
+            <h4>Useful Links</h4>
+            <ul>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
+              
+            </ul>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="copyright">
+        <strong><span>Credit Card Fraud Detection System</span></strong>
+      </div>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/maxim-free-onepage-bootstrap-theme/ -->
+        Designed by <a href="https://bootstrapmade.com/">Satyavan Mestry</a>
+      </div>
+    </div>
+  </footer><!-- End Footer -->
+    
+    <script src="{% static 'assets/js/jquery.min.js' %}"></script>
+    <script src="{% static 'assets/js/popper.js' %}"></script>
+    <script src="{% static 'assets/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'assets/js/owl.carousel.min.js' %}"></script>
+    <script src="{% static 'assets/js/dashboard.js' %}"></script>
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+ <!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+  {% comment %} <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script> {% endcomment %}
+
+  <!-- Template Main JS File -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+  
+    <!-- Include jQuery library -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.10.16/js/dataTables.bootstrap4.min.js"></script>
+
+<script  src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script  src="https://cdn.jsdelivr.net/npm/chart.js"></script>  
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.0/xlsx.full.min.js"></script>
+      
+
+<script>
+function logoutUser() {
+    $.ajax({
+        type: 'POST',
+        url: '/logout/',  // Replace with your logout URL
+        data: {
+            // You can send any additional data if needed
+            csrfmiddlewaretoken: '{{ csrf_token }}'  // Include CSRF token for security
+        },
+        success: function(response) {
+          window.sessionStorage.clear();
+          window.localStorage.clear();
+            // Handle success response if needed
+            window.location.replace("/home");  // Redirect to home page after logout
+        },
+        error: function(xhr, status, error) {
+            // Handle error response if needed
+            console.error(error);
+        }
+    });
+}
+</script>
+<script type="text/javascript">
+  var progress = document.getElementById("progress");
+  var progress_wrapper = document.getElementById("progress_wrapper");
+  var progress_status = document.getElementById("progress_status");
+  
+  var upload_btn = document.getElementById("upload_btn");
+  var loading_btn = document.getElementById("loading_btn");
+  var cancel_btn = document.getElementById("cancel_btn");
+  
+  var alert_wrapper = document.getElementById("alert_wrapper");
+  var input = document.getElementById("file-input");
+
+  var file_size= document.getElementById("file_size");
+  var upload_percent = document.getElementById("upload_percent");
+  var dawonloadUrl=document.getElementById("dawonloadUrl");
+  var ofilename=document.getElementById("ofilename");
+  
+  function show_alert(message, alertType) {
+      alert_wrapper.innerHTML = `
+    <div class="alert alert-${alertType} alert-dismissible fade show" role="alert">
+      <span>${message}</span>
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      </div>
+    `;
+  };
+  
+ 
+
+      
+  
+  function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' bytes';
+      else if (bytes < 1048576) return (bytes / 1024).toFixed(2) + ' KB';
+      else if (bytes < 1073741824) return (bytes / 1048576).toFixed(2) + ' MB';
+      else return (bytes / 1073741824).toFixed(2) + ' GB';
+  }
+  
+  
+  function upload() {
+      if (!input.value) {
+          show_alert("No file selected", "warning")
+          return;
+      }
+  
+      var data = new FormData();
+      var request = new XMLHttpRequest();
+      request.open('POST', '/upload_file/');
+  
+      request.setRequestHeader("X-CSRFToken", '{{ csrf_token }}');
+      request.responseType = "json";
+      alert_wrapper.innerHTML = "";
+      input.disabled = true;
+      upload_btn.classList.add("d-none");
+      loading_btn.classList.remove("d-none");
+      cancel_btn.classList.remove("d-none");
+      progress_wrapper.classList.remove("d-none");
+      var file = input.files[0];
+      var filename = file.name;
+      ofilename.value=filename;
+      var filesize = formatFileSize(file.size);
+    file_size.innerText=`${filesize}`;
+      document.cookie = `filesize=${file.size}`;
+      data.append("file", file);
+      request.upload.addEventListener("progress", function (e) {
+          var loaded = e.loaded;
+          var total = e.total;
+          var percentage_complete = (loaded / total) * 100;
+          if (percentage_complete<=80){
+              setTimeout(function() {
+                  upload_percent.innerHTML=`${Math.floor(percentage_complete)}%`;
+                  progress.setAttribute("style", `width:${Math.floor(percentage_complete)}%`);
+                  progress_status.innerText = `${Math.floor(percentage_complete)}% uploaded`;
+              }, 3000); // Delay execution by 2 seconds
+          }
+       
+         
+      });
+      request.addEventListener("load", function (e) {
+      var jsonResponse=request.response;
+      var ResStatus=jsonResponse.success;
+      var url=jsonResponse.download_url;
+      dawonloadUrl.value=url;
+      //console.log(typeof(ResStatus))
+      //console.log(jsonResponse.success);
+      //console.log(jsonResponse.download_url);
+      upload_percent.innerHTML="100%";
+      progress.setAttribute("style", "width:100%");
+      progress_status.innerText = "100% uploaded";
+          setTimeout(function(){
+              if (ResStatus) {
+        
+                  show_alert(`File ${filename} ${jsonResponse.message}`, "success");
+              } else {
+                  show_alert("Your file could not be uploaded due to an error.", "danger");
+              }
+              reset();
+  
+          },2000);//Delay 4 sec
+         
+      });
+      request.addEventListener("error", function (e) {
+          reset();
+          show_alert("Your file could not be uploaded due to an error.", "danger");
+      });
+      request.addEventListener("abort", function (e) {
+          reset();
+          request.abort(); 
+      });
+  
+  
+      request.send(data);
+  
+  
+      cancel_btn.addEventListener("click", function () {
+          request.abort(); // Abort the ongoing XMLHttpRequest when cancel button is clicked
+          cancelUpload(); // Call cancelUpload function to cancel the upload on the server side
+      });
+  
+  
+  }//end upload
+  
+  function cancelUpload() {
+      fetch('/cancel_upload/', {
+          method: 'GET', // You might need to change the method depending on your Django route
+          headers: {
+              'Content-Type': 'application/json',
+              // You might need to include additional headers such as CSRF token if required
+          },
+      })
+      .then(response => response.json())
+      .then(data => {
+          // Handle the response from the server
+          if (data.success) {
+              // If cancellation was successful
+              show_alert(`${data.message}`, "primary");
+              console.log(data.message);
+          } else {
+              // If there was an error
+              show_alert(`${data.message}`, "danger");
+              console.error(data.message);
+          }
+      })
+      .catch(error => {
+          // Handle any errors that occur during the fetch request
+          show_alert("Please upload file again..", "danger");
+          console.error('Error:', error);
+      });
+  }
+  
+  function reset() {
+      input.value = null;
+      input.disabled = false;
+      cancel_btn.classList.add("d-none");
+      loading_btn.classList.add("d-none");
+      upload_btn.classList.remove("d-none");
+      progress_wrapper.classList.add("d-none");
+      progress.setAttribute("style", "width:0%");
+      progress_status.innerText = "0% uploaded";
+      upload_percent.innerHTML="0%";
+    
+  
+  }
+  
+  
+  </script>
+ 
+  <script>
+    $(document).ready(function() {
+
+    $('#example').DataTable({   
+      "scrollX": true,
+      "scrollCollapse": true,
+      "aLengthMenu": [[5, 10, 25, -1], [5, 10, 25, "All"]],
+      "iDisplayLength": 5
+         });
+   
+  } );
+    </script>
+ 
+   
+ <script>
+
+  function exportToExcel(table) {
+    var wb = XLSX.utils.table_to_book(table, {sheet: "Sheet1"});
+    var ws = wb.Sheets["Sheet1"];
+
+    // Highlight fraud records
+    $(table).find('tbody tr').each(function(index, row) {
+        if ($(row).data('class') === '1') { // Check if it's a fraud record
+            var range = XLSX.utils.decode_range(ws['!ref']);
+            for (var R = range.s.r; R <= range.e.r; ++R) {
+                for (var C = range.s.c; C <= range.e.c; ++C) {
+                    var cell_address = {c: C, r: R};
+                    if (ws[XLSX.utils.encode_cell(cell_address)]) {
+                        ws[XLSX.utils.encode_cell(cell_address)].s = {fill: {fgColor: {rgb: "FFFF00"}}};
+                    }
+                }
+            }
+        }
+    });
+
+    XLSX.writeFile(wb, 'table.xlsx');
+}
+function exportToCSV(table) {
+  var csv = [];
+  var rows = table.getElementsByTagName('tr');
+  for (var i = 0; i < rows.length; i++) {
+      var row = [], cols = rows[i].querySelectorAll('td, th');
+      for (var j = 0; j < cols.length; j++) 
+          row.push(cols[j].innerText);
+      if ($(rows[i]).data('class') === '1') { // Check if it's a fraud record
+          row[0] = '* ' + row[0]; // Add a special character to indicate fraud record
+      }
+      csv.push(row.join(','));
+  }
+  var csvContent = csv.join('\n');
+  var blob = new Blob([csvContent], { type: 'text/csv' });
+  var link = document.createElement('a');
+  link.href = window.URL.createObjectURL(blob);
+  link.download = 'table.csv';
+  link.click();
+}
+
+
+</script>
+
+    {% if datasetInfo.chart == 'chart' %}
+    <script> 
+     var fraupercent={{datasetInfo.percentageFT}}
+     var validpercent={{datasetInfo.percentageNT}}
+     var fraudcount={{datasetInfo.countFT}}
+     var validcount={{datasetInfo.countNT}}
+     var linegraphkeys={{keys|safe}};
+     var lineTransactionF={{transaction_F_data}}
+     var lineTransactionL={{transaction_L_data}}
+     var legit_amounts={{legit_amounts}}
+     var fraud_amounts={{fraud_amounts}}
+     var legitAmountSummary = JSON.parse('{{ legit_amount_summary_json | escapejs }}');
+     var fraudAmountSummary = JSON.parse('{{ fraud_amount_summary_json | escapejs }}');
+
+     // Extract keys (summary statistic names) from the object
+    var legitDoughnutkeys = Object.keys(legitAmountSummary);
+
+    // Extract values (summary statistic values) from the object
+    var legitDoughnutvalues = Object.values(legitAmountSummary);
+     // Extract keys (summary statistic names) from the object
+    var fraudpolarAreakeys = Object.keys(fraudAmountSummary);
+
+     // Extract values (summary statistic values) from the object
+    var fraudpolarAreavalues = Object.values(fraudAmountSummary);
+     
+    
+      const lineChart = document.getElementById('lineChart');
+      const mybarChart = document.getElementById('mybarChart');
+      const canvasRadar = document.getElementById('canvasRadar');
+      {% comment %} const canvasDoughnut = document.getElementById('canvasDoughnut'); {% endcomment %}
+      const pieChart = document.getElementById('pieChart');
+      {% comment %} const polarArea = document.getElementById('polarArea'); {% endcomment %}
+    
+      new Chart(lineChart, {
+        type: 'line',
+        data: {
+          labels: linegraphkeys,
+          datasets: [{
+              label: 'Valid Transaction ',
+              data: lineTransactionL,
+              borderWidth: 1,
+             
+              borderColor: 'rgba(54, 162, 235, 1)',
+              backgroundColor: 'rgba(54, 162, 235, 0.2)' 
+          }, {
+              label: 'Fraud Transaction',
+              data: lineTransactionF,
+              borderWidth: 1,
+              borderColor: 'rgba(255, 99, 132, 1)', 
+              backgroundColor: 'rgba(255, 99, 132, 0.2)'
+         
+          }]
+      },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+      new Chart(mybarChart, {
+        type: 'bar',
+        data: {
+          labels: ["Normal Transactions", "Fraud Transactions"],
+          datasets: [{
+            label: '# Total count',
+            data: [validcount,fraudcount],
+            borderWidth: 1,
+               // Define colors for the bars
+               backgroundColor: [
+               'rgba(0,45,97)', // Color for the first bar (Normal Transactions)
+               'rgba(47,144,255)'  // Color for the second bar (Fraud Transactions)
+           ]
+         
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+      new Chart(canvasRadar, {
+        type: 'radar',
+        data: {
+          labels: ['T1','T2','T3','T4','T5','T6','T7'],
+          datasets: [
+              {
+                  label: 'Valid Transaction',
+                  data:legit_amounts,
+                  backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                  borderColor: 'rgb(54, 162, 235)',
+                  borderWidth: 1
+              },
+              {
+                  label: 'Fraud Transaction',
+                  data: fraud_amounts,
+                  backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                  borderColor: 'rgb(255, 99, 132)',
+                  borderWidth: 1
+              }
+          ]
+      },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+      {% comment %} new Chart(canvasDoughnut, {
+        type: 'doughnut',
+        data: {
+          labels: legitDoughnutkeys,
+          datasets: [{
+            label: '# Value',
+            data: legitDoughnutvalues,
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      }); {% endcomment %}
+      new Chart(pieChart, {
+        type: 'pie',
+        data: {
+          labels: ['Legit Transactions','Fraud Transactions'],
+          datasets: [{
+            label: '# Percentage',
+            data: [validpercent, fraupercent],
+            borderWidth: 1,
+          
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+      {% comment %} new Chart(polarArea, {
+        type: 'polarArea',
+        data: {
+          labels: fraudpolarAreakeys,
+          datasets: [{
+            label: '# Value',
+            data: fraudpolarAreavalues,
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      }); {% endcomment %}
+    
+      
+    </script>
+    {% endif %}
+
+    {% if filedata.ViewScore == 'ViewScore' %}
+    <script> 
+    // MLCharts
+     var lg_train_acc={{filedata.lg_train_acc}}
+     var lg_test_acc={{filedata.lg_test_acc}}
+     var RF_train_acc={{filedata.RF_train_acc}}
+     var RF_test_acc={{filedata.RF_test_acc}}
+    
+      
+      const barChartML = document.getElementById('barChartML');
+      const canvasRadarML = document.getElementById('canvasRadarML');
+      const pieChartML = document.getElementById('pieChartML');
+      const LineChartML = document.getElementById('LineChartML');
+    var lbl=["Logistic Regression Training Data","Logistic Regression Test Data", "Random Forest Training Data", "Random Forest Test Data"];
+    var score=[lg_train_acc,lg_test_acc,RF_train_acc,RF_test_acc];
+      new Chart(barChartML, {
+        type: 'bar',
+        data: {
+          labels:lbl ,
+          datasets: [{
+            label: '# Accuracy Score Percentage',
+            data:score ,
+            borderWidth: 1,
+               // Define colors for the bars
+               backgroundColor: [
+               '#79317A', // Color for the first bar (Normal Transactions)
+               '#DC2DDE',
+               '#F507F8',
+               '#F9B3F9'   // Color for the second bar (Fraud Transactions)
+           ]
+         
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+      new Chart(canvasRadarML, {
+        type: 'radar',
+        data: {
+          labels:["LR Training Data","LR Test Data", "RF Training Data", "RF Test Data"],
+          datasets: [{
+            label: '# Accuracy Score Percentage',
+            data: score,
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+     
+      new Chart(pieChartML, {
+        type: 'pie',
+        data: {
+          labels:lbl,
+          datasets: [{
+            label: '# Accuracy Score Percentage',
+            data: score,
+            borderWidth: 1,
+            backgroundColor: [
+            '#085306', // Color for the first bar (Normal Transactions)
+            '#0BA006',
+            '#0AD503',
+            '#16F10F'   // Color for the second bar (Fraud Transactions)
+        ]
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+      new Chart(LineChartML, {
+        type: 'line',
+        data: {
+          labels:lbl ,
+          datasets: [{
+            label: '# Accuracy Score Percentage',
+            data:score ,
+            borderWidth: 2,
+            pointRadius: 8,
+            pointBackgroundColor: '#07383F',
+            fill: true, // Fill the area below the line
+            backgroundColor: 'rgba(15, 220, 249,0.4)', // Color for the filled area
+            borderColor: '#07383F', // Color for the line 
+           
+         
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+        });
+    
+      
+    </script>
+    {% endif %}
+   
+   
+    
+  </body>
+</html>

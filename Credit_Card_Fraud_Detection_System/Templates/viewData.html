@@ -1,0 +1,66 @@
+
+{% extends "inner-page.html" %}
+
+{% block pageTitle %}View Data{% endblock pageTitle %}
+{% block BreadCumb %}
+<!-- ======= Breadcrumbs Section ======= -->
+<section class="breadcrumbs">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center">
+      
+      <h2>View Data</h2>
+       
+      <ol>
+        <li><a href="{% url 'dashboard' %}">Home</a></li>
+     
+
+        <li><a href="{% url 'reports' %}">Reports</a></li>
+        <li>View Data</li>
+      </ol>
+    </div>
+
+  </div>
+</section><!-- End Breadcrumbs Section -->
+
+{% endblock BreadCumb %}
+
+{% block content %}
+<section class="inner-page bg-body-tertiary" id="table-container">
+  <div class="container-xl" data-aos="fade-up" style="width: 80rem;" >
+    <div class="table-responsive">
+     
+      <div class="table-wrapper">
+           
+        <table class="table table-striped  display  "  id="example">
+            <div class="table-title">
+                <h2 class="text-center">Credit Card Transactions <b>Details</b></h2>
+            </div>	
+        
+                <thead >
+               
+                    <tr>
+                    {% for header in headers %}
+                    <th>{{ header }}</th>
+                    {% endfor %}
+                    </tr>
+                </thead>
+               
+                <tbody >
+                {% for row in rows %}
+                <tr>
+                    {% for value in row %}
+                    <td>{{ value }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+         
+                </tbody>
+            
+        </table>
+  
+    </div>
+  </div>      
+</div> 
+</section>
+{% endblock content %}

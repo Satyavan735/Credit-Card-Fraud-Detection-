@@ -1,0 +1,283 @@
+
+{% extends "inner-page.html" %}
+
+{% block pageTitle %}Prediction{% endblock pageTitle %}
+{% block BreadCumb %}
+<!-- ======= Breadcrumbs Section ======= -->
+<section class="breadcrumbs">
+  <div class="container">
+
+    <div class="d-flex justify-content-between align-items-center">
+      
+      <h2>Prediction</h2>
+       
+      <ol>
+        <li><a href="{% url 'dashboard' %}">Home</a></li>
+        <li><a href="{% url 'reports' %}">Reports</a></li>
+        <li>Prediction</li>
+      </ol>
+    </div>
+
+  </div>
+</section><!-- End Breadcrumbs Section -->
+
+{% endblock BreadCumb %}
+
+{% block content %}
+    <!-- ======= Prediction Section ======= -->
+   
+    <section class="inner-page faq bg-body-tertiary" >
+      <div class="container-xl " data-aos="fade-up" style="width: 80rem;" >
+        
+        <div class="section-title" style="padding-bottom: 0;" >
+          <h2>Fraud Analysis and Prediction</h2>
+          <p>Enhancing Security through Fraud Analysis and Prediction.Employing Logistic Regression and Random Forest Algorithms to fortify fraud detection capabilities.</p>
+         
+        </div>
+       
+        <div class="table-responsive " style="margin-top:20px;">
+         
+          <div class="table-wrapper">
+            
+            <table class="table   display "  id="example">
+                <div class="table-title">
+                  <div class="d-flex">
+                    <button type="button" style="border:none; " class="btn-Prediction text-white ml-lg-2" onclick="exportToExcel(document.getElementById('example'))">Export to Excel</button>
+                    <button type="button" style="border:none;" class="btn-Analysis  text-white  ml-2" onclick="exportToCSV(document.getElementById('example'))">Export to CSV</button>
+                    <form  action="/prediction/" method="post">
+                      {% csrf_token %}
+                      <input type="text" name="FileUrl" value="{{FileUrl}}" hidden>
+                      <button type="submit" name="ViewScore" value="ViewScore" style="border:none; " class="btn-view-Data  text-white ml-2" title="Accuracy Score" data-toggle="tooltip">View Score&nbsp;<svg xmlns="http://www.w3.org/2000/svg"  width="2em" height="2em" viewBox="0 0 58 58"
+                      style="fill:#FFFFFF;" ><path fill="none" d="M0 0h48v48H0z"></path><path d="M24 9C14 9 5.46 15.22 2 24c3.46 8.78 12 15 22 15 10.01 0 18.54-6.22 22-15-3.46-8.78-11.99-15-22-15zm0 25c-5.52 0-10-4.48-10-10s4.48-10 10-10 10 4.48 10 10-4.48 10-10 10zm0-16c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"></path></svg>
+                      </button>
+                    </form>
+                  </div>
+                    <h2 class="text-center mb-0 ml-lg-5">Credit Card Transactions <b>Details</b></h2>
+                  </div>	
+            
+                    <thead >
+                   
+                        <tr>
+                          <th>Sr.No</th>
+                        <th>prediction</th>
+                        {% for header in filedata.headers %}
+                        <th>{{ header }}</th>
+                        {% endfor %}
+                        </tr>
+                    </thead>
+                   
+                    <tbody >
+                    {% for index, row in filedata.rows %}
+                    {% with last_value=row|last %}
+                    <tr data-index="{{ index }}" data-class="{{last_value}}">
+                      <td>{{ index|add:1 }}</td>
+                        <td>
+                          {% if last_value == '0' %}
+                          <span class="badge badge-success valid">Valid</span>
+                          {% elif last_value == '1' %}
+                          <span class="badge badge-danger valid">Fraud</span>
+                          {% endif %}
+                        </td>
+                        {% for value in row %}
+                        
+                        <td>{{ value }}</td>
+                        {% endfor %}
+                    </tr>
+                    {% endwith %}
+                    {% endfor %}
+             
+                    </tbody>
+                
+            </table>
+
+        </div>
+      </div>      
+    </div> 
+    </section> <!-- End Prediction Section -->
+    {% if filedata.ViewScore == 'ViewScore' %}
+      <!-- ======= Team Section ======= -->
+      <section id="team" class="team section-bg">
+        <div class="container-xl" data-aos="fade-up">
+  
+          <div class="section-title" >
+            <h2>Training Data and Test Data Accuracy Assessment</h2>
+            <p>Training Data Accuracy measures how well the model fits the training data. A high training accuracy suggests that the model is able to capture the patterns in the training data well.Testing Data Accuracy measures how well the model generalizes to new, unseen data. It's crucial because it reflects the model's ability to make accurate predictions on data it hasn't encountered during training. A high testing accuracy indicates that the model can effectively generalize to new data and is likely to perform well in real-world scenarios.</p>
+            <h3 class="text-center section-titleh3 mt-3">Analytical Techniques for Assessing Model Performance</h3>
+          </div>
+          <div class="row">
+            
+            <div class="col-xl-6 col-lg-6 col-md-6" data-aos="fade-up">
+              <div class="member">
+                <h4 class="mt-3">Logistic Regression</h4>
+                <div class="p-3">    
+                  <table class="table table-bordered ">
+                  <thead>
+                    <tr>
+                      <th style="width: 50%;" >Accuracy Score on Training Data</th>
+                      <th style="width: 50%;">Accuracy Score on Test Data</th>
+                   
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{{filedata.lg_train_acc}}%</td>
+                      <td>{{filedata.lg_test_acc}}%</td>
+                     
+                    </tr>
+               
+                  </tbody>
+                </table></div>
+              </div>
+            </div>
+  
+            <div class="col-xl-6 col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
+              <div class="member">
+                <h4 class="mt-3">Random Forest</h4>
+                <div class="p-3">    
+                  <table class="table table-bordered ">
+                  <thead>
+                    <tr>
+                      <th style="width: 50%;" >Accuracy Score on Training Data</th>
+                      <th style="width: 50%;">Accuracy Score on Test Data</th>
+                   
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>{{filedata.RF_train_acc}}%</td>
+                      <td>{{filedata.RF_test_acc}}%</td>
+                     
+                    </tr>
+               
+                  </tbody>
+                </table></div>
+            
+              </div>
+            </div>
+  
+  
+          </div>
+  
+        </div>
+      </section><!-- End Team Section -->
+      <section  class="contact">
+        <div class="container-xl"  data-aos="fade-up">
+      
+          <div class="section-title" >
+            <h2>Visual Representation of Accuracy Scores</h2>
+          </div>
+          
+            <div class="clearfix"></div>
+          
+            <div class="row">
+          
+              <div class="col-md-12 col-sm-12  ">
+                <div class="x_panel">
+                  <div class="x_title">
+                    <h2>Bar graph <small>Comparative Analysis of Accuracy Scores between Training and Test Data</small></h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                      <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="#">Settings 1</a>
+                            <a class="dropdown-item" href="#">Settings 2</a>
+                          </div>
+                      </li>
+                      <li><a class="close-link"><i class="fa fa-close"></i></a>
+                      </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                  </div>
+                  <div class="x_content" style="height: 450px;">
+                    <canvas id="barChartML"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="clearfix"></div>
+            <div class="row">
+              <div class="col-md-6 col-sm-6  ">
+                <div class="x_panel">
+                  <div class="x_title">
+                    <h2>Pie Graph Chart <small>Accuracy Score Comparison</small></h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                      <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="#">Settings 1</a>
+                            <a class="dropdown-item" href="#">Settings 2</a>
+                          </div>
+                      </li>
+                      <li><a class="close-link"><i class="fa fa-close"></i></a>
+                      </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                  </div>
+                  <div class="x_content1" >
+                    <canvas id="pieChartML"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6 col-sm-6  ">
+                <div class="x_panel">
+                  <div class="x_title">
+                    <h2>Radar <small>Accuracy Score Comparison</small></h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                      <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="#">Settings 1</a>
+                            <a class="dropdown-item" href="#">Settings 2</a>
+                          </div>
+                      </li>
+                      <li><a class="close-link"><i class="fa fa-close"></i></a>
+                      </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                  </div>
+                  <div class="x_content1">
+                    <canvas id="canvasRadarML"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+          
+              <div class="col-md-12 col-sm-12  ">
+                <div class="x_panel">
+                  <div class="x_title">
+                    <h2>Line Chart <small>Comparative Analysis of Accuracy Scores between Training and Test Data</small></h2>
+                    <ul class="nav navbar-right panel_toolbox">
+                      <li><a class="collapse-link"><i class="fa fa-chevron-up"></i></a>
+                      </li>
+                      <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-expanded="false"><i class="fa fa-wrench"></i></a>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="#">Settings 1</a>
+                            <a class="dropdown-item" href="#">Settings 2</a>
+                          </div>
+                      </li>
+                      <li><a class="close-link"><i class="fa fa-close"></i></a>
+                      </li>
+                    </ul>
+                    <div class="clearfix"></div>
+                  </div>
+                  <div class="x_content" style="height: 450px;">
+                    <canvas id="LineChartML"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+           
+      
+        </div>
+        
+      </section>
+    {% endif %}
+{% endblock content %}

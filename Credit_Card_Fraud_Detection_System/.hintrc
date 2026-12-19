@@ -1,0 +1,31 @@
+{
+  "extends": [
+    "development"
+  ],
+  "hints": {
+    "compat-api/css": [
+      "default",
+      {
+        "ignore": [
+          "-webkit-text-size-adjust",
+          "-webkit-tap-highlight-color",
+          "-ms-grid-row-align"
+        ]
+      }
+    ],
+    "css-prefix-order": "off"
+  },
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not ios_saf <= 16.6",
+    "not safari <= 16.6",
+    "not and_chr <= 116",
+    "not and_ff <= 116",
+    "not chrome <= 116",
+    "not edge <= 116",
+    "not firefox <= 117",
+    "not opera <= 102",
+    "not samsung <= 22"
+  ]
+}
